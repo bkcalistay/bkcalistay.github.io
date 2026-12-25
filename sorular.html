@@ -15,8 +15,14 @@
           <td><label for="ad">İsim</label></td>
           <td><input type="text" id="ad" name="ad" required style="width: 350px;"></td>
         </tr>
+                <tr>
+          <td><label for="mail">E-posta</label></td>
+          <td>
+          <input type="text" id="mail" name="mail" required style="width: 350px;">
+        </td>
+        </tr>
         <tr>
-          <td><label for="soyad">Mesajınız</label></td>
+          <td><label for="mesaj">Mesajınız</label></td>
           <td>
             <textarea
               id="message"
@@ -39,7 +45,7 @@
   <p id="durumMesaji"></p>
 
   <script>
-    const scriptURL = "https://script.google.com/macros/s/AKfycbwAtp1rnzCHB2ARPuBp6SeF88_pp1-IpbRXzOg9EgdxDWL9U2trbQ3wW_wXbacZZBKTcQ/exec";
+    const scriptURL = "https://script.google.com/macros/s/AKfycbyR9fByJAo-9MvKKpC4b_3GiJMs4_1sofANFaGMdjGjfMtTEkuGfz6VTTGDf8ZjtECdHg/exec";
     const form = document.getElementById("geribildirimFormu");
     const mesaj = document.getElementById("durumMesaji");
 
