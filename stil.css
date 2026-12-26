@@ -161,3 +161,41 @@ nav a:hover {
     background-color: #ffffff;
     text-decoration: none;
 }
+.iletisim-alan {
+    max-width: 780px;
+    margin: 32px auto 0;
+    padding: 24px;
+    background-color: rgba(0, 0, 0, 0.52);
+    border-radius: 12px;
+}
+
+.iletisim-bilgi p {
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.harita-kutu {
+    margin: 24px 0 32px;
+}
+
+.harita-kutu iframe {
+    max-width: 100%;
+    border: 0;
+    border-radius: 10px;
+}
+
+.rota-listesi {
+    list-style: none;
+    padding: 0;
+    margin: 16px auto 0;
+    max-width: 640px;
+    text-align: left;
+}
+
+.rota-listesi li {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    line-height: 1.5;
+}
