@@ -1,71 +1,82 @@
-<html>
-    <link rel="stylesheet" href="stil.css">
-    <img src="bk.png" style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;filter: brightness(0.60);z-index:-1">
-<title>2. Tekirdağ BK Çalıştayı</title>
-<link rel="icon" type="image/png" href="arkaplan.jpg">
-<table border="0"></table><tr><center><th><a href="sorular.html">Sorular</a> | <a href="ulaşim.html">Bize Ulaşın</a> | <a href="index.html"><img src="logo.jpg" height="75" width="75" alt="Ana Sayfa"></a> | <a href="hakkimizda.html">Hakkımızda</a> | <a href="ekip.html">Ekip</a> | <a href="takvim.html">Takvim</a></th></center></tr></table>
-<center>
-  <br>
-  <br>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>2. Tekirdağ BK Çalıştayı</title>
+  <link rel="icon" type="image/png" href="logo.jpg">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<img src="bk.png" style="position:fixed; inset:0; width:100%; height:100%; object-fit:cover; opacity:.8; filter:brightness(0.60); z-index:-1;" alt="arkaplan">
 
+<nav>
+  <a href="sorular.html">Sorular</a> |
+  <a href="ulaşim.html">Bize Ulaşın</a> |
+  <a href="index.html"><img src="logo.jpg" height="75" width="75" alt="Ana Sayfa" style="vertical-align: middle;"></a> |
+  <a href="hakkimizda.html">Hakkımızda</a> |
+  <a href="ekip.html">Ekip</a> |
+  <a href="takvim.html">Takvim</a>
+</nav>
+
+<div class="form-alan">
   <form id="geribildirimFormu">
-    <table border="1">
+    <table class="form-tablosu">
       <tbody>
-        <tr>
-          <td><label for="ad">İsim</label></td>
-          <td><input type="text" id="ad" name="ad" required style="width: 350px;"></td>
-        </tr>
-                <tr>
-          <td><label for="mail">E-posta</label></td>
-          <td>
-          <input type="text" id="mail" name="mail" required style="width: 350px;">
+      <tr>
+        <td><label for="ad">İsim</label></td>
+        <td><input type="text" id="ad" name="ad" required></td>
+      </tr>
+      <tr>
+        <td><label for="mail">E-posta</label></td>
+        <td><input type="email" id="mail" name="mail" required></td>
+      </tr>
+      <tr>
+        <td><label for="message">Mesajınız</label></td>
+        <td>
+          <textarea id="message" name="message" rows="5" required></textarea>
         </td>
-        </tr>
-        <tr>
-          <td><label for="mesaj">Mesajınız</label></td>
-          <td>
-            <textarea
-              id="message"
-              name="message"
-              rows="5"
-              required
-              style="width: 350px; height: 120px; padding: 8px; font-size: 14px; font-family: inherit; resize: vertical;"
-            ></textarea>
+      </tr>
+      <tr>
+        <td colspan="2" class="form-buton-hucre">
+          <button type="submit">Geri Bildirim Gönder</button>
         </td>
-        </tr>
-        <tr>
-          <td colspan="2" align="right">
-            <button type="submit">Geri Bildirim Gönder</button>
-          </td>
-        </tr>
+      </tr>
       </tbody>
     </table>
   </form>
 
   <p id="durumMesaji"></p>
+</div>
 
-  <script>
-    const scriptURL = "https://script.google.com/macros/s/AKfycbyR9fByJAo-9MvKKpC4b_3GiJMs4_1sofANFaGMdjGjfMtTEkuGfz6VTTGDf8ZjtECdHg/exec";
-    const form = document.getElementById("geribildirimFormu");
-    const mesaj = document.getElementById("durumMesaji");
+<script>
+  const scriptURL = "https://script.google.com/macros/s/AKfycbyR9fByJAo-9MvKKpC4b_3GiJMs4_1sofANFaGMdjGjfMtTEkuGfz6VTTGDf8ZjtECdHg/exec";
+  const form = document.getElementById("geribildirimFormu");
+  const mesaj = document.getElementById("durumMesaji");
 
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      mesaj.textContent = "Gönderiliyor...";
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    mesaj.textContent = "Gönderiliyor...";
 
-      fetch(scriptURL, {
-        method: "POST",
-        mode: "no-cors",
-        body: new URLSearchParams(new FormData(form))
-      })
-      .then(() => {
-        mesaj.textContent = "Geri bildiriminiz kaydedildi!";
-        form.reset();
-      })
-      .catch(() => {
-        mesaj.textContent = "Bir hata oluştu, lütfen tekrar deneyin.";
-      });
+    const formData = new FormData(form);
+    const params = new URLSearchParams();
+
+    formData.forEach((value, key) => {
+      params.append(key, String(value));
     });
-  </script>
-  </center>
+
+    fetch(scriptURL, {
+      method: "POST",
+      mode: "no-cors",
+      body: params
+    })
+            .then(() => {
+              mesaj.textContent = "Geri bildiriminiz kaydedildi!";
+              form.reset();
+            })
+            .catch(() => {
+              mesaj.textContent = "Bir hata oluştu, lütfen tekrar deneyin.";
+            });
+  });
+</script>
+</body>
 </html>
